@@ -1,0 +1,39 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["unpdf"]
+
+# Client-side routes. Listed explicitly (instead of /*) so they can never
+# shadow the /api/* functions. A refresh on a shared link like
+# /d/nse-infy-2026-09-30 serves index.html, and the app loads the debate.
+[[redirects]]
+  from = "/d/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/archive"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/method"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/status"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

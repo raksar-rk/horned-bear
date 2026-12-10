@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bull vs Bear: two cases from one earnings release</title>
+    <meta name="description" content="Enter a stock. We read its latest official earnings documents and set out the bull and bear case side by side, with every figure linked to its page." />
+    <meta name="theme-color" content="#14213D" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Light by default; dark only if the visitor chose it. Runs before paint to avoid a flash.
+      try { if (localStorage.getItem("bb.theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
